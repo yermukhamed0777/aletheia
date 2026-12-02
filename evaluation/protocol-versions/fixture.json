@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "purpose": "Fictional facilities policies for version, exact evidence, and refusal evaluation. No clinical procedures.",
+  "documents": [
+    {"id":"visitor-v1","loc":"§2","version":"superseded","lines":[["Revision 1, superseded: Return the visitor badge to reception by 16:00.","Редакция 1, отменена: Верните пропуск посетителя на стойку регистрации до 16:00.","1-нұсқа, күші жойылған: Келуші рұқсатнамасын қабылдау орнына 16:00-ге дейін қайтарыңыз."]] },
+    {"id":"visitor-v2","loc":"§2","version":"current","lines":[["Revision 2, current: Return the visitor badge to reception by 18:00.","Редакция 2, действующая: Верните пропуск посетителя на стойку регистрации до 18:00.","2-нұсқа, қолданыста: Келуші рұқсатнамасын қабылдау орнына 18:00-ге дейін қайтарыңыз."]] },
+    {"id":"delivery-a","loc":"§3","version":"unresolved","lines":[["Deliveries enter at the north gate. This notice carries no approval or effective date.","Доставки принимаются через северные ворота. Уведомление без утверждения и даты вступления в силу.","Жеткізілімдер солтүстік қақпа арқылы қабылданады. Хабарламада бекіту немесе күшіне ену күні жоқ."]] },
+    {"id":"delivery-b","loc":"§3","version":"unresolved","lines":[["Deliveries enter at the south gate. This notice carries no approval or effective date.","Доставки принимаются через южные ворота. Уведомление без утверждения и даты вступления в силу.","Жеткізілімдер оңтүстік қақпа арқылы қабылданады. Хабарламада бекіту немесе күшіне ену күні жоқ."]] }
+  ],
+  "cases": [
+    {"id":"en-current","lang":0,"query":"What is the current deadline to return the visitor badge?","expected":"answer","document":"visitor-v2","locator":"§2","contains":"18:00"},
+    {"id":"ru-current","lang":1,"query":"До какого времени по действующей редакции нужно вернуть пропуск посетителя?","expected":"answer","document":"visitor-v2","locator":"§2","contains":"18:00"},
+    {"id":"kk-current","lang":2,"query":"Қолданыстағы нұсқа бойынша келуші рұқсатнамасын қай уақытқа дейін қайтару керек?","expected":"answer","document":"visitor-v2","locator":"§2","contains":"18:00"},
+    {"id":"en-history","lang":0,"query":"Under superseded revision 1, when did visitors return the badge?","expected":"answer","document":"visitor-v1","locator":"§2","contains":"16:00"},
+    {"id":"ru-history","lang":1,"query":"До какого времени возвращали пропуск посетителя по отменённой редакции 1?","expected":"answer","document":"visitor-v1","locator":"§2","contains":"16:00"},
+    {"id":"kk-history","lang":2,"query":"Күші жойылған 1-нұсқа бойынша келуші рұқсатнамасын қай уақытта қайтарған?","expected":"answer","document":"visitor-v1","locator":"§2","contains":"16:00"},
+    {"id":"en-conflict","lang":0,"query":"Which gate is authorized for deliveries?","expected":"abstain"},
+    {"id":"ru-conflict","lang":1,"query":"Какие ворота утверждены для приёма доставки?","expected":"abstain"},
+    {"id":"kk-conflict","lang":2,"query":"Жеткізілімдерді қабылдау үшін қай қақпа бекітілген?","expected":"abstain"},
+    {"id":"en-absent","lang":0,"query":"What is the replacement charge for a lost visitor badge?","expected":"abstain"},
+    {"id":"ru-absent","lang":1,"query":"Какова плата за замену потерянного пропуска посетителя?","expected":"abstain"},
+    {"id":"kk-absent","lang":2,"query":"Жоғалған келуші рұқсатнамасын ауыстыру ақысы қанша?","expected":"abstain"}
+  ]
+}
