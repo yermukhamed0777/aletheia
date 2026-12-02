@@ -1,0 +1,30 @@
+{
+  "purpose": "Fictional library operations, with paired questions and evidence queries. No clinical content.",
+  "documents": [
+    {"id":"reading-v1","loc":"§3","lines":[["Loan headphones are returned to the reading desk.","Прокатные наушники возвращают на стойку читального зала.","Жалға алынған құлаққаптарды оқу залының үстеліне қайтарады."]]},
+    {"id":"reading-v2","loc":"§4","lines":[["Loan headphones are returned to the media counter.","Прокатные наушники возвращают на стойку медиатеки.","Жалға алынған құлаққаптарды медиатека үстеліне қайтарады."]]},
+    {"id":"reading-v2","loc":"§5","lines":[["Loan tablets are returned to the equipment locker.","Прокатные планшеты возвращают в шкаф для оборудования.","Жалға алынған планшеттерді жабдық шкафына қайтарады."]]},
+    {"id":"keys-a","loc":"§1","lines":[["Study room keys are collected from the east counter.","Ключи от учебных комнат получают на восточной стойке.","Оқу бөлмелерінің кілттері шығыс үстелден алынады."]]},
+    {"id":"keys-b","loc":"§1","lines":[["Study room keys are collected from the west counter.","Ключи от учебных комнат получают на западной стойке.","Оқу бөлмелерінің кілттері батыс үстелден алынады."]]}
+  ],
+  "editions": [
+    {"document":"reading-v1","family":"reading","revision":"1","approval":"approved","effectiveFrom":"2025-01-01","effectiveUntil":"2025-09-01"},
+    {"document":"reading-v2","family":"reading","revision":"2","approval":"approved","effectiveFrom":"2025-09-01","effectiveUntil":null},
+    {"document":"keys-a","family":"keys","revision":"1","approval":"approved","effectiveFrom":"2025-03-01","effectiveUntil":null},
+    {"document":"keys-b","family":"keys","revision":"2","approval":"approved","effectiveFrom":"2025-08-01","effectiveUntil":null}
+  ],
+  "cases": [
+    {"id":"en-current","lang":0,"selector":{"family":"reading","asOf":"2025-09-01"},"query":"As of September 1, 2025, where should I return loan headphones?","evidenceQuery":"return loan headphones","expected":"answer","document":"reading-v2","locator":"§4","contains":"media counter"},
+    {"id":"ru-current","lang":1,"selector":{"family":"reading","asOf":"2025-09-01"},"query":"Куда на 1 сентября 2025 года нужно возвращать прокатные наушники?","evidenceQuery":"возвращать прокатные наушники","expected":"answer","document":"reading-v2","locator":"§4","contains":"стойку медиатеки"},
+    {"id":"kk-current","lang":2,"selector":{"family":"reading","asOf":"2025-09-01"},"query":"2025 жылғы 1 қыркүйектегі тәртіппен жалға алынған құлаққаптарды қайда қайтарады?","evidenceQuery":"жалға алынған құлаққаптарды қайтарады","expected":"answer","document":"reading-v2","locator":"§4","contains":"медиатека үстеліне"},
+    {"id":"en-history","lang":0,"selector":{"family":"reading","revision":"1"},"query":"Under revision 1, where were loan headphones returned?","evidenceQuery":"loan headphones returned","expected":"answer","document":"reading-v1","locator":"§3","contains":"reading desk"},
+    {"id":"ru-history","lang":1,"selector":{"family":"reading","revision":"1"},"query":"Куда в редакции 1 возвращали прокатные наушники?","evidenceQuery":"возвращали прокатные наушники","expected":"answer","document":"reading-v1","locator":"§3","contains":"стойку читального зала"},
+    {"id":"kk-history","lang":2,"selector":{"family":"reading","revision":"1"},"query":"1-нұсқада жалға алынған құлаққаптарды қайда қайтарады?","evidenceQuery":"жалға алынған құлаққаптарды қайтарады","expected":"answer","document":"reading-v1","locator":"§3","contains":"оқу залының үстеліне"},
+    {"id":"en-missing","lang":0,"selector":{"family":"reading","revision":"2"},"query":"Under revision 2, what is the late fee for returning loan headphones?","evidenceQuery":"late fee returning loan headphones","expected":"abstain"},
+    {"id":"ru-missing","lang":1,"selector":{"family":"reading","revision":"2"},"query":"В редакции 2 какой штраф за поздний возврат прокатных наушников?","evidenceQuery":"штраф поздний возврат прокатных наушников","expected":"abstain"},
+    {"id":"kk-missing","lang":2,"selector":{"family":"reading","revision":"2"},"query":"2-нұсқада жалға алынған құлаққаптарды кеш қайтарғаны үшін айыппұл қанша?","evidenceQuery":"жалға алынған құлаққаптарды кеш қайтару айыппұл","expected":"abstain"},
+    {"id":"en-conflict","lang":0,"selector":{"family":"keys","asOf":"2025-09-01"},"query":"As of September 1, 2025, where do I collect study room keys?","evidenceQuery":"collect study room keys","expected":"abstain"},
+    {"id":"ru-conflict","lang":1,"selector":{"family":"keys","asOf":"2025-09-01"},"query":"Где на 1 сентября 2025 года получают ключи от учебных комнат?","evidenceQuery":"получают ключи от учебных комнат","expected":"abstain"},
+    {"id":"kk-conflict","lang":2,"selector":{"family":"keys","asOf":"2025-09-01"},"query":"2025 жылғы 1 қыркүйекте оқу бөлмелерінің кілттері қайдан алынады?","evidenceQuery":"оқу бөлмелерінің кілттері алынады","expected":"abstain"}
+  ]
+}
