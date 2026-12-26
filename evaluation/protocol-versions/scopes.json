@@ -1,0 +1,22 @@
+{
+  "editions": [
+    {"document":"visitor-v1","family":"visitor","revision":"1","approval":"approved","effectiveFrom":"2025-01-01","effectiveUntil":"2025-07-01"},
+    {"document":"visitor-v2","family":"visitor","revision":"2","approval":"approved","effectiveFrom":"2025-07-01","effectiveUntil":null},
+    {"document":"delivery-a","family":"delivery","approval":"unknown"},
+    {"document":"delivery-b","family":"delivery","approval":"unknown"}
+  ],
+  "selectors": {
+    "en-current":{"family":"visitor","asOf":"2025-07-01"},
+    "ru-current":{"family":"visitor","asOf":"2025-07-01"},
+    "kk-current":{"family":"visitor","asOf":"2025-07-01"},
+    "en-history":{"family":"visitor","revision":"1"},
+    "ru-history":{"family":"visitor","revision":"1"},
+    "kk-history":{"family":"visitor","revision":"1"},
+    "en-conflict":{"family":"delivery","asOf":"2025-07-01"},
+    "ru-conflict":{"family":"delivery","asOf":"2025-07-01"},
+    "kk-conflict":{"family":"delivery","asOf":"2025-07-01"},
+    "en-absent":{"family":"visitor","asOf":"2025-07-01"},
+    "ru-absent":{"family":"visitor","asOf":"2025-07-01"},
+    "kk-absent":{"family":"visitor","asOf":"2025-07-01"}
+  }
+}
